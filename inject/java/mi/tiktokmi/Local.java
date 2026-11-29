@@ -1010,5 +1010,17 @@ final class Local {
         add("Толстый тилкайо",
                 "Товстий тілкайо",
                 "Fat tilcayo");
+        add("Чистые ссылки",
+                "Чисті посилання",
+                "Clean links");
+        add("Ссылки на видео без меток",
+                "Посилання на відео без міток",
+                "Video links without tags");
+        add("Ссылки без слежки",
+                "Посилання без стеження",
+                "Links without tracking");
+        add("«Копировать ссылку» даёт голый адрес видео: без метки, кто поделился, и без «ответь другу» у того, кто откроет.",
+                "«Копіювати посилання» дає голу адресу відео: без мітки, хто поділився, і без «відповідай другу» в того, хто відкриє.",
+                "Copy link gives the bare address of the video: no tag saying who shared it, no \"reply to your friend\" for whoever opens it.");
     }
 }

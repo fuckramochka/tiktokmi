@@ -70,6 +70,7 @@ SOUND = "Lmi/tiktokmi/Sound;"
 BADGE = "Lmi/tiktokmi/Badge;"
 AVATARS = "Lmi/tiktokmi/Avatars;"
 STICKERS = "Lmi/tiktokmi/Stickers;"
+SHARE_LINKS = "Lmi/tiktokmi/ShareLinks;"
 STREAKS = "Lmi/tiktokmi/Streaks;"
 STREAK_DATA = "Lcom/ss/android/ugc/aweme/im/streak/api/StreakData;"
 STREAK_SERVICE = "Lcom/ss/android/ugc/aweme/im/streak/api/IStreakService;"
@@ -2176,6 +2177,7 @@ def rewrite_targets() -> List[str]:
     for _anchor, _owner, name, _original, replacement, target in ANCHORED_SOURCES:
         out.append("%s->%s%s" % (target, name, replacement))
     out.append("Lmi/tiktokmi/VideoActions;->captureShare(Ljava/lang/Object;)V")
+    out.append(SHARE_LINKS + "->setPrimaryClip(Landroid/content/ClipboardManager;Landroid/content/ClipData;)V")
     out.extend(["Lmi/tiktokmi/OfflineComments;->closed(Ljava/lang/Object;)V", "Lmi/tiktokmi/OfflineComments;->nativeTask(Ljava/lang/String;)Ljava/lang/Object;", "Lmi/tiktokmi/OfflineComments;->nativeObservable(Ljava/lang/String;)Ljava/lang/Object;"])
     out.extend(["Lmi/tiktokmi/OfflineComments;->closed(Ljava/lang/Object;)V", "Lmi/tiktokmi/OfflineComments;->nativeTask(Ljava/lang/String;)Ljava/lang/Object;", "Lmi/tiktokmi/OfflineComments;->nativeObservable(Ljava/lang/String;)Ljava/lang/Object;"])
     out.extend(["Lmi/tiktokmi/OfflineChoices;->counts(Ljava/util/List;)Ljava/util/List;", "Lmi/tiktokmi/OfflineChoices;->row(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", "Lmi/tiktokmi/OfflineChoices;->validCount(Ljava/util/List;Ljava/lang/Object;)Z", "Lmi/tiktokmi/OfflineChoices;->legacy(Ljava/lang/Object;)V", "Lmi/tiktokmi/OfflineComments;->cached(Ljava/lang/Object;Ljava/lang/String;)V", "Lmi/tiktokmi/OfflineComments;->content(Ljava/lang/Object;)V", "Lmi/tiktokmi/OfflineComments;->bottom(Landroid/view/View;)Landroid/view/View;"])
@@ -2376,6 +2378,35 @@ def rewrite_everything(root: str, literals: Optional[Dict[str, str]] = None,
     if dex is None or draws_the_loader(dex):
         counts.update(rewrite_loading(root))
     counts.update(rewrite_cards(root))
+    if dex is None or b"setPrimaryClip" in dex:
+        counts.update(rewrite_clipboard(root))
+    return counts
+
+
+# Every call that puts something on the clipboard becomes one of ours, so a
+# link copied inside TikTok loses the marks that say who shared it. Anything
+# that is not a TikTok address is handed straight back by ShareLinks.
+CLIP_CALL = re.compile(r"invoke-virtual(/range)? (\{[^}]*\}), Landroid/content/ClipboardManager;->setPrimaryClip\(Landroid/content/ClipData;\)V")
+CLIP_HOOK = r"invoke-static\1 \2, Lmi/tiktokmi/ShareLinks;->setPrimaryClip(Landroid/content/ClipboardManager;Landroid/content/ClipData;)V"
+
+
+def rewrite_clipboard(root: str) -> Dict[str, int]:
+    """Send every ClipboardManager.setPrimaryClip through ShareLinks."""
+    counts: Dict[str, int] = {}
+    for dirpath, _dirs, files in os.walk(root):
+        for name in files:
+            if not name.endswith(".smali"):
+                continue
+            path = os.path.join(dirpath, name)
+            with open(path, encoding="utf-8") as handle:
+                text = handle.read()
+            if "ClipboardManager;->setPrimaryClip" not in text:
+                continue
+            text, hits = CLIP_CALL.subn(CLIP_HOOK, text)
+            if hits:
+                counts["clean links"] = counts.get("clean links", 0) + hits
+                with open(path, "w", encoding="utf-8") as handle:
+                    handle.write(text)
     return counts
 
 

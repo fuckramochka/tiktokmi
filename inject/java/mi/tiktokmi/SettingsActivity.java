@@ -928,6 +928,10 @@ public class SettingsActivity extends Activity {
         links.addView(linkRow("place", Text.PERSONAL_SITE, "ramochka.vercel.app", PERSONAL_SITE));
         links.addView(line());
         links.addView(linkRow("extension", Text.SOURCE, "fuckramochka/tiktokmi", GIT));
+        links.addView(line());
+        links.addView(liveToggleRow("link", Local.of("Ссылки без слежки"),
+                ShareLinks.enabled(), on -> ShareLinks.setEnabled(on)));
+        links.addView(quiet(Local.of("«Копировать ссылку» даёт голый адрес видео: без метки, кто поделился, и без «ответь другу» у того, кто откроет.")));
         column.addView(wrap(links));
 
         column.addView(section(Text.DIAGNOSTICS));
