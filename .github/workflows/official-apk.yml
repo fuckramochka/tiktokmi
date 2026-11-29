@@ -1,0 +1,84 @@
+name: fetch official TikTok apk
+
+# The build needs a universal TikTok apk, which cannot be committed to the
+# repository. This workflow fetches the one version the mod is ported to and
+# publishes it as a pre-release, so build.yml can always use the same asset.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "TikTok version to fetch"
+        required: false
+        default: "47.9.3"
+      version_code:
+        description: "TikTok version code"
+        required: false
+        default: "2024709030"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: download the apk
+        env:
+          VERSION: ${{ inputs.version }}
+          VERSION_CODE: ${{ inputs.version_code }}
+        run: |
+          set -euo pipefail
+          NAME="com.zhiliaoapp.musically_${VERSION}-${VERSION_CODE}_minAPI23.arm64-v8a.nodpi.apk"
+          echo "APK_NAME=$NAME" >> "$GITHUB_ENV"
+
+          good() { [ -f official.apk ] && [ "$(stat -c%s official.apk)" -gt 300000000 ] && [ "$(head -c2 official.apk)" = "PK" ]; }
+
+          # APKPure serves the same universal apk from a plain CDN URL.
+          for ua in \
+            "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36" \
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"; do
+            rm -f official.apk
+            curl -fSL --retry 3 --connect-timeout 20 -A "$ua" \
+              -o official.apk \
+              "https://d.apkpure.com/b/APK/com.zhiliaoapp.musically?versionCode=${VERSION_CODE}&nc=arm64-v8a%2Carmeabi-v7a&sv=23" || true
+            if good; then echo "source: apkpure"; break; fi
+          done
+
+          # APKMirror needs two pages: the version page yields a one-time key,
+          # the download page yields the file. Only used if APKPure refuses.
+          if ! good; then
+            rm -f official.apk
+            BASE="https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly/tiktok-47-9-3-release/tiktok-47-9-3-2-android-apk-download/"
+            curl -fSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36" "$BASE" -o page.html || true
+            STEP=$(grep -oE '/apk/[^" ]+/download/\?key=[a-f0-9]+[^" ]*' page.html | head -1 || true)
+            if [ -n "$STEP" ]; then
+              curl -fSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36" "https://www.apkmirror.com$STEP" -o step.html || true
+              FINAL=$(grep -oE '/wp-content/themes/APKMirror/download\.php\?id=[0-9]+&amp;key=[a-f0-9]+[^" ]*' step.html | head -1 | sed 's/&amp;/\&/g' || true)
+              if [ -n "$FINAL" ]; then
+                curl -fSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36" -e "https://www.apkmirror.com$STEP" \
+                  -o official.apk "https://www.apkmirror.com$FINAL" || true
+              fi
+            fi
+          fi
+
+          good || { echo "could not download a valid apk"; ls -la official.apk 2>/dev/null || true; exit 1; }
+          mv official.apk "$NAME"
+          ls -la "$NAME"
+          sha256sum "$NAME"
+          echo "APK_ASSET=$NAME" >> "$GITHUB_ENV"
+
+      - name: publish the build input
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          TAG="official-${VERSION}"
+          NOTES="Official TikTok ${VERSION} (${VERSION_CODE}), universal arm64-v8a nodpi. Build input for TikTok Mi; not a redistribution of the mod."
+          gh release view "$TAG" >/dev/null 2>&1 \
+            && gh release upload "$TAG" "$APK_ASSET" --clobber \
+            || gh release create "$TAG" "$APK_ASSET" --prerelease --title "Official TikTok ${VERSION} (build input)" --notes "$NOTES"
+          gh release view "$TAG" --json tagName,assets
