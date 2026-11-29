@@ -1,8 +1,9 @@
 {
   "_comment": "What the app checks to know whether it is out of date. It reads this from the project's own GitHub repository at startup and every five minutes; the badges come from the same project.",
-  "version": "2.2.2",
-  "url": "https://github.com/fuckramochka/tiktokmi/releases/download/2.2.2/tiktokmi.apk",
-  "notes": "Fix photo-with-audio video download and saving. Universal AAC audio transcoding and standard 720p video canvas alignment.",
-  "notes_ru": "Исправлено скачивание и сохранение фото со звуком как видео. Универсальное транскодирование звука в AAC и центрирование на холсте 720p.",
-  "notes_uk": "Виправлено збереження фото зі звуком як відео. Універсальне перекодування звуку в AAC та центрування на полотні 720p."
+  "version": "2.3.0",
+  "title": "Clean Links Update",
+  "url": "https://github.com/fuckramochka/tiktokmi/releases/download/2.3.0/tiktokmi.apk",
+  "notes": "Built on TikTok 47.9.3. Copying a video link now gives the bare address, without the mark that says who shared it and without the 'reply to a friend' prompt. Adapted from MargyT 2.3.0 for TikTok Mi.",
+  "notes_ru": "Сборка на TikTok 47.9.3. «Копировать ссылку» теперь даёт голый адрес видео: без метки, кто поделился, и без «ответь другу» у того, кто откроет. Перенесено из MargyT 2.3.0 для TikTok Mi.",
+  "notes_uk": "Збірка на TikTok 47.9.3. «Копіювати посилання» тепер дає голу адресу відео: без мітки, хто поділився, і без «відповідай другу» в того, хто відкриє. Перенесено з MargyT 2.3.0 для TikTok Mi."
 }
