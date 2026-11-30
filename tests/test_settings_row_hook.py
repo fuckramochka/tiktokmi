@@ -2,22 +2,22 @@ import os, tempfile, unittest
 
 from tiktokmi import dexpatch
 
-ROWS = (".class public final LX/0MUp;\n.super Ljava/lang/Object;\n\n"
-        ".method public static final LIZ(LX/0MUl;ZZLX/0Lx7;I)V\n    .registers 40\n\n"
+ROWS = (".class public final LX/0omY;\n.super Ljava/lang/Object;\n\n"
+        ".method public static final LIZ(LX/0omU;ZZLX/00A0;I)V\n    .registers 40\n\n"
         "    invoke-virtual {v6}, LX/0MXQ;->LJJJJZI()LX/0MXC;\n\n    move-result-object v1\n\n"
         "    if-eqz v1, :cond_5a\n\n"
-        "    .line 5\n    new-instance v0, Lkotlin/jvm/internal/AwS1S0121000_8;\n\n    const/16 v11, 0xe\n\n"
+        "    .line 5\n    new-instance v0, Lkotlin/jvm/internal/AwS0S0121000_22_I1;\n\n    const/16 v11, 0xe\n\n"
         "    .line 6\n    move-object v6, v0\n\n    move-object v7, v5\n\n    move v8, v4\n\n    move v9, v3\n\n"
         "    move v10, v2\n\n"
-        "    invoke-direct/range {v6 .. v11}, Lkotlin/jvm/internal/AwS1S0121000_8;-><init>(LX/0MUl;ZZII)V\n\n"
+        "    invoke-direct/range {v6 .. v11}, Lkotlin/jvm/internal/AwS0S0121000_22_I1;-><init>(LX/0omU;ZZII)V\n\n"
         "    iput-object v0, v1, LX/0MXC;->LIZLLL:Lkotlin/jvm/functions/Function2;\n\n    :cond_5a\n    return-void\n\n"
         "    :cond_5b\n    const v0, 0x7f112aa9\n\n    .line 7\n    .line 8\n"
-        "    invoke-static {v0, v6}, LX/0L52;->LIZIZ(ILX/0Lx7;)Ljava/lang/String;\n\n    move-result-object v11\n\n"
-        "    sget-object v0, LX/0LMt;->n:LX/0LPz;\n\n    goto :cond_5a\n.end method\n\n"
+        "    invoke-static {v0, v6}, LX/01Eq;->LIZIZ(ILX/00A0;)Ljava/lang/String;\n\n    move-result-object v11\n\n"
+        "    sget-object v0, LX/0oYg;->w:LX/0BMm;\n\n    goto :cond_5a\n.end method\n\n"
         ".method public static final LIZIZ()V\n    .registers 1\n\n    return-void\n.end method\n")
 
-GROUP = (".class public final LX/1Htf;\n.super Ljava/lang/Object;\n\n"
-         ".method public static final LJIIIZ(LX/1Huk;ZZLX/0Lx7;I)V\n    .registers 20\n\n"
+GROUP = (".class public final LX/1Cd3;\n.super Ljava/lang/Object;\n\n"
+         ".method public static final LJIIIZ(LX/1Huk;ZZLX/00A0;I)V\n    .registers 20\n\n"
          "    move-object v12, v6\n\n" + dexpatch.SETTINGS_FIRST_ROW
          + "\n    invoke-virtual {v6, v3}, LX/0MXQ;->LJJJJL(Z)V\n\n    return-void\n.end method\n")
 
@@ -32,23 +32,23 @@ class SettingsRowHookTests(unittest.TestCase):
 
     def test_the_row_is_copied_and_the_first_group_draws_it(self):
         with tempfile.TemporaryDirectory() as room:
-            rows = self.write(room, "0MUp", ROWS)
-            group = self.write(room, "1Htf", GROUP)
+            rows = self.write(room, "0omY", ROWS)
+            group = self.write(room, "1Cd3", GROUP)
             self.assertEqual(dexpatch.rewrite_settings_row(room), {dexpatch.SETTINGS_LABEL: 2})
             with open(rows, encoding="utf-8") as handle:
                 patched = handle.read()
             # TikTok's own function is as it was, and the copy follows it
             self.assertTrue(patched.startswith(ROWS[:ROWS.index(".method public static final LIZIZ()V")].rstrip("\n")))
-            copy = patched[patched.index("final margyt(LX/0MUl;ZZLX/0Lx7;I)V"):]
+            copy = patched[patched.index("final margyt(LX/0omU;ZZLX/00A0;I)V"):]
             copy = copy[:copy.index(".end method")]
             self.assertIn("invoke-static {}, Lmi/tiktokmi/SettingsCell;->title()Ljava/lang/String;\n\n"
                           "    move-result-object v11", copy)
-            self.assertIn("sget-object v0, LX/0LMt;->o:LX/0LPz;", copy)
+            self.assertIn("sget-object v0, LX/0oYg;->x:LX/0BMm;", copy)
             self.assertIn("invoke-static {v5, v4, v3, v2}, Lmi/tiktokmi/SettingsCell;->again"
                           "(Ljava/lang/Object;ZZI)Ljava/lang/Object;\n\n    move-result-object v0\n\n"
                           "    check-cast v0, Lkotlin/jvm/functions/Function2;\n\n"
                           "    iput-object v0, v1, LX/0MXC;->LIZLLL:Lkotlin/jvm/functions/Function2;", copy)
-            self.assertNotIn("AwS1S0121000_8", copy)
+            self.assertNotIn("AwS0S0121000_22_I1", copy)
             self.assertNotIn("0x7f112aa9", copy)
             self.assertIn(".method public static final LIZIZ()V", patched)
             with open(group, encoding="utf-8") as handle:
@@ -69,13 +69,13 @@ class SettingsRowHookTests(unittest.TestCase):
 
     def test_a_row_that_has_changed_shape_is_left_alone(self):
         with tempfile.TemporaryDirectory() as room:
-            rows = self.write(room, "0MUp", ROWS.replace("LX/0LMt;->n:", "LX/0LMt;->q:"))
+            rows = self.write(room, "0omY", ROWS.replace("LX/0oYg;->w:", "LX/0oYg;->q:"))
             self.assertEqual(dexpatch.rewrite_settings_row(room), {})
             with open(rows, encoding="utf-8") as handle:
                 self.assertNotIn("margyt", handle.read())
             # and a dex that only names the classes is not searched for them
-            self.write(room, "1Htf", GROUP)
-            self.assertEqual(dexpatch.rewrite_settings_row(room, b"LX/0MUp; LX/1Htf; but not here"), {})
+            self.write(room, "1Cd3", GROUP)
+            self.assertEqual(dexpatch.rewrite_settings_row(room, b"LX/0omY; LX/1Cd3; but not here"), {})
 
 
 if __name__ == "__main__":

@@ -75,9 +75,9 @@ public static void main(String[] a){
  def test_hook_is_scoped_and_idempotent(self):
   code='''.class public Lcom/ss/android/ugc/aweme/commentv2/commentlist/powercell/BaseCommentCell;
 .super Ljava/lang/Object;
-.method public k8()V
+.method public V7(Ljava/lang/Float;)V
     .registers 19
-    invoke-static/range {v3 .. v17}, Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentActionMenuVM;->h43()V
+    invoke-static/range {v3 .. v17}, Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentActionMenuVM;->H93()V
     return-void
 .end method
 '''

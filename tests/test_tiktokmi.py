@@ -836,7 +836,7 @@ class DexPatchTest(unittest.TestCase):
                     ".class public LX/0dQv;\n"
                     ".method public onTouch()V\n"
                     "    .locals 1\n"
-                    "    invoke-virtual {v0}, LX/1HkT;->setAnimation(Ljava/lang/String;)V\n"
+                    "    invoke-virtual {v0}, LX/01er;->setAnimation(Ljava/lang/String;)V\n"
                     "    return-void\n"
                     ".end method\n")
             counts = dexpatch.rewrite_accent(room)
@@ -866,7 +866,7 @@ class FeedSpeedLockSourceTest(unittest.TestCase):
         self.assertNotIn("addView", source)
 
     def test_tiktoks_flag_reader_asks_the_mod_first(self):
-        reader = (".class public final LX/09tK;\n.super Ljava/lang/Object;\n\n"
+        reader = (".class public final Lvq4/m;\n.super Ljava/lang/Object;\n\n"
                   ".method public final LJIIJJI(IILjava/lang/String;Z)I\n"
                   "    .registers 13\n\n    .prologue\n    .line 1\n    move-object v6, p3\n\n"
                   "    const/4 v0, 0x0\n\n    return v0\n.end method\n\n"
@@ -879,7 +879,7 @@ class FeedSpeedLockSourceTest(unittest.TestCase):
             with open(path, "w", encoding="utf-8") as handle:
                 handle.write(reader)
             with open(os.path.join(room, "Other.smali"), "w", encoding="utf-8") as handle:
-                handle.write(reader.replace("LX/09tK;", "LX/Other;"))
+                handle.write(reader.replace("Lvq4/m;", "LX/Other;"))
             self.assertEqual(dexpatch.rewrite_flag_reader(room), {dexpatch.FLAG_LABEL: 2})
             with open(path, encoding="utf-8") as handle:
                 patched = handle.read()
@@ -898,7 +898,7 @@ class FeedSpeedLockSourceTest(unittest.TestCase):
             with open(path, encoding="utf-8") as handle:
                 self.assertEqual(handle.read(), patched)
             # a dex that only names the reader is not searched for it
-            self.assertEqual(dexpatch.rewrite_flag_reader(room, b"LX/09tK; but not here"), {})
+            self.assertEqual(dexpatch.rewrite_flag_reader(room, b"Lvq4/m; but not here"), {})
 
     def test_a_dex_holding_a_renamed_authority_is_taken_apart(self):
         self.assertFalse(dexpatch.interesting(b"nothing", {"com.example.p": "x"}))

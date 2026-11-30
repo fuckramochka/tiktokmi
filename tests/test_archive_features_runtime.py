@@ -32,7 +32,7 @@ class ArchiveFeaturesTest(unittest.TestCase):
  def test_verified_hooks_are_scoped_and_idempotent(self):
   with tempfile.TemporaryDirectory() as directory:
    root=pathlib.Path(directory)
-   cases=[(dexpatch.PROFILE_CONTAINER,'public onViewCreated(Landroid/view/View;)V','native profile layout'),(dexpatch.REPOST_CLASS,'public final s4(Ljava/lang/Object;)V','native repost'),(dexpatch.AVATAR_CLASS,'public final s4(Ljava/lang/Object;)V','native repost avatar'),(dexpatch.PLAYER_CONTROLLER,'public final onResumePlay(Ljava/lang/String;)V','native player resume'),(dexpatch.MESSAGE_CLASSES[0],'public Bq(LX/0Qfl;)V','native message timestamps'),(dexpatch.MESSAGE_CLASSES[1],'public final s4(Ljava/lang/Object;)V','native message timestamps'),(dexpatch.PUSH_GUIDE,'public final LIZ()Z','native notification guide')]
+   cases=[(dexpatch.PROFILE_CONTAINER,'public onViewCreated(Landroid/view/View;)V','native profile layout'),(dexpatch.REPOST_CLASS,'public final A4(Ljava/lang/Object;)V','native repost'),(dexpatch.AVATAR_CLASS,'public final A4(Ljava/lang/Object;)V','native repost avatar'),(dexpatch.PLAYER_CONTROLLER,'public final onResumePlay(Ljava/lang/String;)V','native player resume'),(dexpatch.MESSAGE_CLASSES[0],'public Br(LX/0NBI;)V','native message timestamps'),(dexpatch.MESSAGE_CLASSES[1],'public final A4(Ljava/lang/Object;)V','native message timestamps'),(dexpatch.PUSH_GUIDE,'public final LIZ()Z','native notification guide')]
    for i,(owner,signature,label) in enumerate(cases):
     body='    const/4 v0, 0x0\n    return v0' if 'LIZ()Z' in signature else '    return-void'
     (root/(str(i)+'.smali')).write_text('.class public '+owner+'\n.super Ljava/lang/Object;\n.method '+signature+'\n    .registers 8\n'+body+'\n.end method',encoding='utf-8')

@@ -10,7 +10,7 @@ class FixesHookTest(unittest.TestCase):
    self.assertFalse(dexpatch.rewrite_anchored(folder))
    return output,counts,models
  def test_native_tux_variants(self):
-  code='''.class public LX/0HCj;
+  code='''.class public LX/052Q;
 .super Landroid/widget/FrameLayout;
 invoke-virtual {v0, v1}, Lcom/bytedance/tux/icon/TuxIconView;->setIconRes(I)V
 invoke-virtual {v0, v2}, Lcom/bytedance/tux/icon/TuxIconView;->setTintColor(I)V
@@ -19,7 +19,7 @@ invoke-virtual {v0, v2}, Lcom/bytedance/tux/icon/TuxIconView;->setTintColor(I)V
   self.assertIn('Lmi/tiktokmi/Heart;->setIconRes',out)
   self.assertIn('Lmi/tiktokmi/Heart;->setTintColor',out)
   self.assertEqual(2,sum(counts.values()))
-  untouched,_,_=self.rewrite(code.replace('LX/0HCj;','LX/Other;'))
+  untouched,_,_=self.rewrite(code.replace('LX/052Q;','LX/Other;'))
   self.assertNotIn('Lmi/tiktokmi/Heart;',untouched)
  def test_comments_marked_at_item_binding(self):
   code='''.class public Lcom/ss/android/ugc/aweme/commentv2/commentlist/powercell/BaseCommentCell;

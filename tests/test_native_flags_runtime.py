@@ -7,22 +7,22 @@ class NativeFlagsTests(unittest.TestCase):
  def test_windows_case_collision_suffix_is_patched(self):
   with tempfile.TemporaryDirectory() as folder:
    file=pathlib.Path(folder)/'09tK.1.smali'
-   file.write_text('.class public final LX/09tK;\n.super Ljava/lang/Object;\n.method public final LIZJ(ILjava/lang/String;ZZ)Z\n    .registers 13\n    const/4 v0, 0x0\n    return v0\n.end method\n',encoding='utf-8')
+   file.write_text('.class public final Lvq4/m;\n.super Ljava/lang/Object;\n.method public final LIZJ(ILjava/lang/String;ZZ)Z\n    .registers 13\n    const/4 v0, 0x0\n    return v0\n.end method\n',encoding='utf-8')
    self.assertEqual({dexpatch.FLAG_LABEL:1},dexpatch.rewrite_flag_reader(folder))
    self.assertIn('invoke-static/range {p2 .. p2}, Lmi/tiktokmi/Flags;->forcedBoolean(Ljava/lang/String;)Ljava/lang/Boolean;',file.read_text())
  def test_a_reader_with_no_register_to_spare_stops_the_build(self):
   with tempfile.TemporaryDirectory() as folder:
    file=pathlib.Path(folder)/'09tK.smali'
-   file.write_text('.class public final LX/09tK;\n.super Ljava/lang/Object;\n.method public final LJIILIIL(IJLjava/lang/String;Z)J\n    .registers 7\n    return-wide p2\n.end method\n',encoding='utf-8')
+   file.write_text('.class public final Lvq4/m;\n.super Ljava/lang/Object;\n.method public final LJIILIIL(IJLjava/lang/String;Z)J\n    .registers 7\n    return-wide p2\n.end method\n',encoding='utf-8')
    with self.assertRaises(RuntimeError):dexpatch.rewrite_flag_reader(folder)
  def test_feed_heart_tint_uses_heart_hook_before_generic_accent(self):
   with tempfile.TemporaryDirectory() as folder:
    file=pathlib.Path(folder)/'0HCj.smali'
-   file.write_text('.class public LX/0HCj;\n.super Ljava/lang/Object;\n.method public tint(Lcom/bytedance/tux/icon/TuxIconView;I)V\n .registers 3\n invoke-virtual {p1, p2}, Lcom/bytedance/tux/icon/TuxIconView;->setTintColor(I)V\n return-void\n.end method\n',encoding='utf-8')
+   file.write_text('.class public LX/052Q;\n.super Ljava/lang/Object;\n.method public tint(Lcom/bytedance/tux/icon/TuxIconView;I)V\n .registers 3\n invoke-virtual {p1, p2}, Lcom/bytedance/tux/icon/TuxIconView;->setTintColor(I)V\n return-void\n.end method\n',encoding='utf-8')
    anchored=dexpatch.rewrite_anchored(folder)
    accent=dexpatch.rewrite_accent(folder)
    changed=file.read_text()
-   self.assertEqual(1,anchored['TuxIconView->setTintColor (in the class marked LX/0HCj;)'])
+   self.assertEqual(1,anchored['TuxIconView->setTintColor (in the class marked LX/052Q;)'])
    self.assertEqual(0,accent.get('TuxIconView->setTintColor(I)V',0))
    self.assertIn('Heart;->setTintColor(Lcom/bytedance/tux/icon/TuxIconView;I)V',changed)
    self.assertNotIn('Accent;->setTintColor',changed)

@@ -129,17 +129,17 @@ WILD_SOURCES: List[Tuple[str, str, str, str]] = [
 # 47.2.41: the two taps are RQ1 and rP, the sheet is DD2 and now starts from the
 # picture itself, the rounded corner is vQ1. What 46.9.42 called Yt1 has no
 # counterpart any more.
-_TAP = "Landroid/view/View;LX/1AUi;LX/0RoP;" + STICKER_TEMPLATE
+_TAP = "Landroid/view/View;LX/02Ii;LX/0Bzr;" + STICKER_TEMPLATE
 _SHEET = ("Lcom/bytedance/lighten/loader/SmartImageView;"
-          "Landroidx/fragment/app/FragmentManager;LX/0RoP;" + STICKER_TEMPLATE)
+          "Landroidx/fragment/app/FragmentManager;LX/0Bzr;" + STICKER_TEMPLATE)
 _CORNER = "Lcom/ss/android/ugc/aweme/views/RoundingCornerLayout;" + STICKER_TEMPLATE
 _ANY = "Ljava/lang/Object;"
 
 WILD_SOURCES += [
-    ("RQ1", "(%s)V" % _TAP, "(%s%s)V" % (_ANY * 4, STICKER_TEMPLATE), STICKERS),
-    ("rP", "(%s)V" % _TAP, "(%s%s)V" % (_ANY * 4, STICKER_TEMPLATE), STICKERS),
-    ("DD2", "(%s)V" % _SHEET, "(%s%s)V" % (_ANY * 4, STICKER_TEMPLATE), STICKERS),
-    ("vQ1", "(%s)V" % _CORNER, "(%s%s)V" % (_ANY * 2, STICKER_TEMPLATE), STICKERS),
+    ("jU1", "(%s)V" % _TAP, "(%s%s)V" % (_ANY * 4, STICKER_TEMPLATE), STICKERS),
+    ("xQ", "(%s)V" % _TAP, "(%s%s)V" % (_ANY * 4, STICKER_TEMPLATE), STICKERS),
+    ("pI2", "(%s)V" % _SHEET, "(%s%s)V" % (_ANY * 4, STICKER_TEMPLATE), STICKERS),
+    ("OT1", "(%s)V" % _CORNER, "(%s%s)V" % (_ANY * 2, STICKER_TEMPLATE), STICKERS),
 ]
 
 # TikTok's A/B facade. The class name is real; the method names are what the
@@ -238,6 +238,7 @@ ANCHORED_SOURCES: List[Tuple[str, str, str, str, str, str]] = [
 # ordinary dex string, though, so it can occur in synthetic listener classes
 # that merely *refer* to the cell.  This one must mean the smali declaration
 # itself, never a const-class or method parameter elsewhere.
+ANCHORED_STATIC_OWNERS = {"LX/17nz;", "LX/05qx;"}
 CLASS_ANCHORED_SOURCES = {
     "Lcom/ss/android/ugc/aweme/commentv2/commentlist/powercell/BaseCommentCell;",
 }
@@ -380,9 +381,9 @@ MODEL_SOURCES: List[Tuple[str, str, str, str, str]] = [
     # than in the Java, and the build counts what each of them matched. The
     # eight that 46.9.42 called J, a0, h0, w, X, Y, l0 and O are gone from the
     # interface and from here.
-    (STREAK_SERVICE, ("LJIJJLI", "streakOf"), "(%sZ)%s" % (STRING, STREAK_DATA),
+    (STREAK_SERVICE, ("O", "streakOf"), "(%sZ)%s" % (STRING, STREAK_DATA),
      "(%s%sZ)%s" % (STREAK_SERVICE, STRING, STREAK_DATA), STREAKS),
-    (STREAK_SERVICE, ("LJJJI", "showsStreak"), "(%sZ)Z" % STRING,
+    (STREAK_SERVICE, ("n0", "showsStreak"), "(%sZ)Z" % STRING,
      "(%s%sZ)Z" % (STREAK_SERVICE, STRING), STREAKS),
 
     # a sound pulled for copyright: the video stays and these four mute it
@@ -405,10 +406,10 @@ MODEL_STATICS: List[Tuple[str, str, str, str, str]] = [
 # renderers get a date from the exact post they are binding, without changing
 # descriptions read for sharing, storage or comment bodies.
 DATES = "Lmi/tiktokmi/Dates;"
-ANCHORED_SOURCES.append(("LX/0HCj;", "Landroid/widget/ImageView;", "setImageDrawable",
+ANCHORED_SOURCES.append(("LX/052Q;", "Landroid/widget/ImageView;", "setImageDrawable",
     "(Landroid/graphics/drawable/Drawable;)V",
     "(Landroid/widget/ImageView;Landroid/graphics/drawable/Drawable;)V", "Lmi/tiktokmi/Heart;"))
-CLASS_ANCHORED_SOURCES.add("LX/0HCj;")
+CLASS_ANCHORED_SOURCES.add("LX/052Q;")
 
 # The image loader's three drawables that cut a picture round: the one that
 # fills a path with a bitmap, the one that lays a colour over the corners, and
@@ -432,7 +433,7 @@ HDR_LABEL = "native hdr switch"
 HDR_QUESTION = "%s->flat()Z" % BRIGHTNESS
 
 AVATAR_SHAPE = "Lmi/tiktokmi/AvatarShape;"
-ROUND_DRAWABLES = ("LX/1Fnt;", "LX/0HEe;", "LX/0GvU;")
+ROUND_DRAWABLES = ("LX/095x;", "LX/08oM;", "LX/08jo;")
 for anchor in ROUND_DRAWABLES:
     ANCHORED_SOURCES.append((anchor, "Landroid/graphics/Path;", "addCircle",
         "(FFFLandroid/graphics/Path$Direction;)V",
@@ -443,14 +444,14 @@ for anchor in ROUND_DRAWABLES:
 # view laid over the avatar that strokes an arc round an oval -- whole for one
 # story, in pieces for several or while one loads. That view's arcs go to the
 # mod, which strokes the avatar's shape instead.
-STORY_RING = "LX/11Wv;"
+STORY_RING = "LX/0NQe;"
 ANCHORED_SOURCES.append((STORY_RING, "Landroid/graphics/Canvas;", "drawArc",
     "(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V",
     "(Landroid/graphics/Canvas;Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V", AVATAR_SHAPE))
 CLASS_ANCHORED_SOURCES.add(STORY_RING)
 # The same ring round the avatar beside a video is another view altogether:
 # the box the avatar is in strokes the arcs itself.
-FEED_RING = "LX/11Ww;"
+FEED_RING = "LX/090Q;"
 STORY_RINGS = (STORY_RING, FEED_RING)
 ANCHORED_SOURCES.append((FEED_RING, "Landroid/graphics/Canvas;", "drawArc",
     "(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V",
@@ -459,7 +460,7 @@ CLASS_ANCHORED_SOURCES.add(FEED_RING)
 ANCHORED_SOURCES.append(("Lcom/ss/android/ugc/aweme/commentv2/commentlist/powercell/BaseCommentCell;",
     VIEW,"findViewById","(I)Landroid/view/View;","(Landroid/view/View;I)Landroid/view/View;",COMMENTS))
 for method in ("setIconRes", "setTintColor"):
-    ANCHORED_SOURCES.append(("LX/0HCj;", "Lcom/bytedance/tux/icon/TuxIconView;", method,
+    ANCHORED_SOURCES.append(("LX/052Q;", "Lcom/bytedance/tux/icon/TuxIconView;", method,
         "(I)V", "(Lcom/bytedance/tux/icon/TuxIconView;I)V", "Lmi/tiktokmi/Heart;"))
 
 DATE_CAPTIONS = (
@@ -476,7 +477,7 @@ for anchor in DATE_CAPTIONS:
 # The same verified readers can be invoked through the concrete implementation.
 MODEL_SOURCES += [("Lcom/ss/android/ugc/aweme/im/streak/impl/StreakService;",name,original,replacement,target)
     for owner,name,original,replacement,target in list(MODEL_SOURCES)
-    if owner==STREAK_SERVICE and isinstance(name,tuple) and name[0] in ("LJIJJLI","LJJJI")]
+    if owner==STREAK_SERVICE and isinstance(name,tuple) and name[0] in ("O","n0")]
 MODEL_SOURCES.append(("Landroid/app/Dialog;","show","()V","(Landroid/app/Dialog;)V","Lmi/tiktokmi/DownloadChoice;"))
 
 MODEL_SOURCES.append((VIEW,"setVisibility","(I)V","(Landroid/view/View;I)V",RAIL))
@@ -747,7 +748,7 @@ def accent_rules() -> List[Tuple[str, "re.Pattern[str]", str]]:
     out.append((
         "feed Lottie setAnimation",
         re.compile(r"invoke-virtual(/range)? (\{[^}]*\}), "
-                   r"LX/1HkT;->setAnimation\(Ljava/lang/String;\)V"),
+                   r"LX/01er;->setAnimation\(Ljava/lang/String;\)V"),
         r"invoke-static\1 \2, %s->setAnimation(Ljava/lang/Object;Ljava/lang/String;)V"
         % ACCENT,
     ))
@@ -906,7 +907,7 @@ def rewrite_models(root: str) -> Dict[str, int]:
 
 # This native helper exclusively formats comment clipboard payloads, including
 # the normal Copy action and saved comments. Match callers, not generic clips.
-ANCHORED_SOURCES.append(("LX/0oir;","LX/0oir;","LIZ",
+ANCHORED_SOURCES.append(("LX/17nz;","LX/17nz;","LIZ",
     "(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Landroid/content/ClipData;",
     "(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Landroid/content/ClipData;",
     "Lmi/tiktokmi/CommentClipboard;"))
@@ -919,7 +920,7 @@ def anchored_rules() -> List[Tuple[str, str, "re.Pattern[str]", str]]:
             anchor,
             "%s->%s (in the class marked %s)" % (owner.rsplit("/", 1)[-1][:-1], name, anchor),
             re.compile(r"invoke-%s(/range)? (\{[^}]*\}), %s->%s%s"
-                       % ("static" if owner=="LX/0oir;" else "virtual", re.escape(owner), name, re.escape(original))),
+                       % ("static" if owner=="LX/17nz;" else "virtual", re.escape(owner), name, re.escape(original))),
             r"invoke-static\1 \2, %s->%s%s" % (target, name, replacement),
         ))
     return out
@@ -973,7 +974,7 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                     body,hits=re.subn(r"(?m)^    \.registers [0-9]+",lambda m:m.group(0)+hook,body,count=1)
                     if hits:counts["native comment selection item"]=hits
                     return body
-                text=re.sub(r"(?ms)^\.method public final oX\(Ljava/util/List;\)V.*?^\.end method",native_comment_items,text)
+                text=re.sub(r"(?ms)^\.method public final fZ\(Ljava/util/List;\)V.*?^\.end method",native_comment_items,text)
             if "Lcom/ss/android/ugc/aweme/offlinemode/ui/sheet/OfflineModeSheetPageAssem;" in declaration:
                 def offline_legacy(match):
                     body=match.group(0)
@@ -985,7 +986,7 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                 text=re.sub(r"(?ms)^\.method public final onAssemPostCreate\(\)V.*?^\.end method",offline_legacy,text)
             comment_owner = next((owner for owner in (
                 "Lcom/ss/android/ugc/aweme/comment/commentlist/api/CommentApi;",
-                "LX/0oah;",
+                "LX/0Gws;",
                 "Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentApiV2;",
                 "Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentApiV2SplitJson;"
             ) if owner in declaration), None)
@@ -994,10 +995,10 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                     body=match.group(0)
                     if "OfflineComments;->native" in body:return body
                     task=comment_owner.endswith("/CommentApi;")
-                    static=task or comment_owner=="LX/0oah;"
+                    static=task or comment_owner=="LX/0Gws;"
                     register="p0" if static else "p1"
                     method="nativeTask" if task else "nativeObservable"
-                    result="LX/0Vgo;" if task else "LX/19ZK;"
+                    result="LX/01Ae;" if task else "LX/03My;"
                     hook=(f"    invoke-static/range {{{register} .. {register}}}, Lmi/tiktokmi/OfflineComments;->{method}(Ljava/lang/String;)Ljava/lang/Object;\n"
                           "    move-result-object v0\n    if-eqz v0, :margyt_comments_online\n"
                           f"    check-cast v0, {result}\n    return-object v0\n    :margyt_comments_online\n")
@@ -1005,9 +1006,9 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                     body,hits=re.subn(r"(?m)^(    (?:move|const|invoke|sget|iget|new|return|if|check)[\w/-]*(?: |$))",lambda m:hook+m.group(0),body,count=1)
                     if hits:counts["native offline comments response"]=counts.get("native offline comments response",0)+1
                     return body
-                signature=r"(?ms)^\.method public static LIZIZ\(.*?^\.end method" if comment_owner in ("LX/0oah;","Lcom/ss/android/ugc/aweme/comment/commentlist/api/CommentApi;") else r"(?ms)^\.method public fetchCommentListV2\(.*?^\.end method"
+                signature=r"(?ms)^\.method public static LIZI?Z?\(Ljava/lang/String;.*?^\.end method" if comment_owner in ("LX/0Gws;","Lcom/ss/android/ugc/aweme/comment/commentlist/api/CommentApi;") else r"(?ms)^\.method public fetchCommentListV2\(.*?^\.end method"
                 text=re.sub(signature,offline_native_response,text)
-            if "LX/0wk3;" in declaration:
+            if "LX/1IOO;" in declaration:
                 def offline_saved(match):
                     body=match.group(0)
                     if "OfflineComments;->cached" not in body:
@@ -1036,7 +1037,7 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                         body=body.replace("    return-object v4","    invoke-static {v4}, Lmi/tiktokmi/OfflineComments;->bottom(Landroid/view/View;)Landroid/view/View;\n    move-result-object v4\n    return-object v4")
                         counts["native offline comments viewer"]=counts.get("native offline comments viewer",0)+1
                     return body
-                text=re.sub(r"(?ms)^\.method public final MR2\(Landroid/view/ViewGroup;\)Landroid/view/View;.*?^\.end method",offline_bottom,text)
+                text=re.sub(r"(?ms)^\.method public final AW2\(Landroid/view/ViewGroup;\)Landroid/view/View;.*?^\.end method",offline_bottom,text)
             if "Lcom/ss/android/ugc/aweme/offlinemode/viewmodel/OfflineModeManagerVM;" in declaration:
                 def offline_valid(match):
                     body=match.group(0)
@@ -1045,8 +1046,8 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                         body=body.replace(needle,"invoke-static {v1, v0}, Lmi/tiktokmi/OfflineChoices;->validCount(Ljava/util/List;Ljava/lang/Object;)Z")
                         counts["native offline custom persistence"]=counts.get("native offline custom persistence",0)+1
                     return body
-                text=re.sub(r"(?ms)^\.method public final d43\(\)Z.*?^\.end method",offline_valid,text)
-            if "LX/0wjq;" in declaration:
+                text=re.sub(r"(?ms)^\.method public final A93\(\)Z.*?^\.end method",offline_valid,text)
+            if "LX/093P;" in declaration:
                 def offline_native_count(match):
                     body=match.group(0)
                     needle="invoke-interface {v1, v0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z"
@@ -1055,24 +1056,24 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                         counts["native offline count accepted"]=counts.get("native offline count accepted",0)+1
                     return body
                 text=re.sub(r"(?ms)^\.method public static LIZ\(\)I.*?^\.end method",offline_native_count,text)
-            if "Lkotlin/jvm/internal/AwS704S0100000_26;" in declaration:
+            if "Lkotlin/jvm/internal/AwS548S0100000_36_I1;" in declaration:
                 def offline_list(match):
                     body=match.group(0)
                     hook="\n    invoke-static {v1}, Lmi/tiktokmi/OfflineChoices;->counts(Ljava/util/List;)Ljava/util/List;\n    move-result-object v1"
-                    needle=re.search(r"invoke-static \{\}, LX/0wj1;->LJFF\(\)Ljava/util/List;(?:(?:\s*\.line \d+)*)\s*move-result-object v1",body)
+                    needle=re.search(r"invoke-static \{\}, LX/093X;->LJFF\(\)Ljava/util/List;(?:(?:\s*\.line \d+)*)\s*move-result-object v1",body)
                     if "OfflineChoices;->counts" not in body and needle:
                         body=body[:needle.end()]+hook+body[needle.end():]
                         counts["native offline choices"]=counts.get("native offline choices",0)+1
                     return body
-                text=re.sub(r"(?ms)^\.method public static final invoke\$3208\(Lkotlin/jvm/internal/AwS704S0100000_26;\)Ljava/lang/Object;.*?^\.end method",offline_list,text)
-            if "LX/0wiL;" in declaration:
+                text=re.sub(r"(?ms)^\.method public static final invoke\$\d+\(Lkotlin/jvm/internal/AwS548S0100000_36_I1;\)Ljava/lang/Object;.*?^\.end method",offline_list,text)
+            if "LX/1IM4;" in declaration:
                 def offline_row(match):
                     body=match.group(0)
                     if "OfflineChoices;->row" not in body:
-                        body=body.replace("    return-object v10","    invoke-static {v3, v10}, Lmi/tiktokmi/OfflineChoices;->row(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\n    move-result-object v10\n    check-cast v10, LX/0ldB;\n    return-object v10")
+                        body=body.replace("    return-object v10","    invoke-static {v3, v10}, Lmi/tiktokmi/OfflineChoices;->row(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\n    move-result-object v10\n    check-cast v10, LX/13wC;\n    return-object v10")
                         counts["native offline row"]=counts.get("native offline row",0)+1
                     return body
-                text=re.sub(r"(?ms)^\.method public final LIZLLL\(\)LX/0ldB;.*?^\.end method",offline_row,text)
+                text=re.sub(r"(?ms)^\.method public final LIZLLL\(\)LX/13wC;.*?^\.end method",offline_row,text)
             def add_exit(pattern,hook,label):
                 nonlocal text
                 def patch(match):
@@ -1091,9 +1092,9 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                     return body
                 text=re.sub(r"(?ms)^\.method public final onClick\(Landroid/view/View;\)V.*?^\.end method",capture_share,text)
             if REPOST_CLASS in declaration:
-                add_exit(r"(?ms)^\.method public final (?:onViewCreated\(Landroid/view/View;\)|s4\(Ljava/lang/Object;\))V.*?^\.end method","    invoke-static/range {p0 .. p0}, Lmi/tiktokmi/Repost;->bind(Ljava/lang/Object;)V\n","native repost")
+                add_exit(r"(?ms)^\.method public final (?:onViewCreated\(Landroid/view/View;\)|A4\(Ljava/lang/Object;\))V.*?^\.end method","    invoke-static/range {p0 .. p0}, Lmi/tiktokmi/Repost;->bind(Ljava/lang/Object;)V\n","native repost")
             if AVATAR_CLASS in declaration:
-                add_exit(r"(?ms)^\.method public final (?:onViewCreated\(Landroid/view/View;\)|s4\(Ljava/lang/Object;\))V.*?^\.end method","    invoke-static/range {p0 .. p0}, Lmi/tiktokmi/Repost;->anchor(Ljava/lang/Object;)V\n","native repost avatar")
+                add_exit(r"(?ms)^\.method public final (?:onViewCreated\(Landroid/view/View;\)|A4\(Ljava/lang/Object;\))V.*?^\.end method","    invoke-static/range {p0 .. p0}, Lmi/tiktokmi/Repost;->anchor(Ljava/lang/Object;)V\n","native repost avatar")
             if PROFILE_CONTAINER in declaration:
                 add_exit(r"(?ms)^\.method public onViewCreated\(Landroid/view/View;\)V.*?^\.end method","    invoke-static/range {p0 .. p1}, Lmi/tiktokmi/ProfileLayout;->bind(Ljava/lang/Object;Landroid/view/View;)V\n","native profile layout")
             if any(owner in declaration for owner in MESSAGE_CLASSES):
@@ -1104,7 +1105,7 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                     body=re.sub(r"(?m)^    return-void","    invoke-static/range {p0 .. p1}, Lmi/tiktokmi/MessageTimes;->bind(Ljava/lang/Object;Ljava/lang/Object;)V\n    return-void",body)
                     counts["native message timestamps"]=counts.get("native message timestamps",0)+1
                     return body
-                message_pattern=(r"(?ms)^\.method public Bq\(LX/0Qfl;\)V.*?^\.end method" if MESSAGE_CLASSES[0] in declaration else r"(?ms)^\.method public final s4\(Ljava/lang/Object;\)V.*?^\.end method")
+                message_pattern=(r"(?ms)^\.method public Br\(LX/0NBI;\)V.*?^\.end method" if MESSAGE_CLASSES[0] in declaration else r"(?ms)^\.method public final s4\(Ljava/lang/Object;\)V.*?^\.end method")
                 text=re.sub(message_pattern,message_bind,text)
             if PUSH_GUIDE in declaration:
                 def push_guide(match):
@@ -1146,7 +1147,7 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                     changed,hits=re.subn(r"(?m)^([ \t]*)return-void",lambda m:hook+m.group(0),body)
                     if hits:counts["native right-area slots"]=counts.get("native right-area slots",0)+1
                     return changed
-                text=re.sub(r"(?ms)^\.method public final (?:onViewCreated\(Landroid/view/View;\)|s4\(Ljava/lang/Object;\))V.*?^\.end method",rail_slot,text)
+                text=re.sub(r"(?ms)^\.method public final (?:onViewCreated\(Landroid/view/View;\)|A4\(Ljava/lang/Object;\))V.*?^\.end method",rail_slot,text)
             for anchor, label, pattern, target in prepared:
                 if anchor not in text:
                     continue
@@ -1157,22 +1158,22 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                 text, hits = pattern.subn(target, text)
                 if hits:
                     counts[label] = counts.get(label, 0) + hits
-            if "LX/0dQx;" in text.split("\n",1)[0]:
+            if "LX/1Q6B;" in text.split("\n",1)[0]:
                 def repost_texture(match):
                     body=match.group(0)
                     if "Repost;->textureChanged" in body:return body
                     body,hits=re.subn(r"(?m)^([ \t]*return-void)","    invoke-static/range {p0 .. p0}, Lmi/tiktokmi/Repost;->textureChanged(Landroid/view/View;)V\n"+r"\1",body)
                     if hits:counts["native repost texture state"]=counts.get("native repost texture state",0)+hits
                     return body
-                text=re.sub(r"(?ms)^\.method public final (?:LJ|LJFF)\(\)V.*?^\.end method",repost_texture,text)
-            if "LX/0oYe;" in text.split("\n",1)[0]:
+                text=re.sub(r"(?ms)^\.method public final (?:LJ|LJI)\(\)V.*?^\.end method",repost_texture,text)
+            if "LX/0HPS;" in text.split("\n",1)[0]:
                 def selected_dislike(match):
                     body=match.group(0)
                     if "Accent;->dislike" in body:return body
                     body,hits=re.subn(r"(?m)^([ \t]*return-void)","    invoke-static/range {p0 .. p0}, Lmi/tiktokmi/Accent;->dislike(Ljava/lang/Object;)V\n"+r"\1",body)
                     if hits:counts["selected dislike accent"]=counts.get("selected dislike accent",0)+hits
                     return body
-                text=re.sub(r"(?ms)^\.method public final LJIIIZ\(Ljava/lang/Boolean;\)V.*?^\.end method",selected_dislike,text)
+                text=re.sub(r"(?ms)^\.method public final LJIIJ\(Ljava/lang/Boolean;\)V.*?^\.end method",selected_dislike,text)
             if "Lcom/ss/android/ugc/aweme/commentv2/commentlist/powercell/BaseCommentCell;" in text.split("\n",1)[0]:
                 def bind_comment_body(match):
                     body=match.group(0)
@@ -1183,13 +1184,13 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                 text=re.sub(r"(?ms)^\.method public bridge synthetic onBindItemView\([^\n]*\n.*?^\.end method",bind_comment_body,text)
                 def native_comment_actions(match):
                     method=match.group(0)
-                    if "CommentActionMenuVM;->h43" not in method or "Comments;->openNativeActions" in method:return method
+                    if "CommentActionMenuVM;->H93" not in method or "Comments;->openNativeActions" in method:return method
                     hook=("\n    invoke-static/range {p0 .. p0}, "+COMMENTS+"->openNativeActions(Ljava/lang/Object;)Z\n"
                           "    move-result v0\n    if-eqz v0, :margyt_native_comment_menu\n    return-void\n    :margyt_native_comment_menu\n")
                     result,hits=re.subn(r"(?m)^(    \.registers [0-9]+)",lambda m:m.group(0)+hook,method,count=1)
                     if hits:counts["native comment text actions"]=counts.get("native comment text actions",0)+hits
                     return result
-                text=re.sub(r"(?ms)^\.method public k8\(\)V.*?^\.end method",native_comment_actions,text)
+                text=re.sub(r"(?ms)^\.method public V7\(Ljava/lang/Float;\)V.*?^\.end method",native_comment_actions,text)
                 pattern = (r"(?m)^([ \t]*iget-object ([vp]\d+), [vp]\d+, "
                     r"Landroidx/recyclerview/widget/RecyclerView\$ViewHolder;->itemView:Landroid/view/View;)"
                     r"(?!\n[ \t]*invoke-static/range \{\2 \.\. \2\}, Lmi/tiktokmi/Comments;->mark)")
@@ -1203,7 +1204,7 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                     changed,hits=re.subn(r"(?m)^([ \t]*return-void)","    invoke-static/range {p0 .. p0}, "+DATES+"->bindAuthor(Ljava/lang/Object;)V\n"+r"\1",method)
                     if hits:counts["native author date slot"]=counts.get("native author date slot",0)+hits
                     return changed
-                text=re.sub(r"(?ms)^\.method public final (?:onViewCreated\(Landroid/view/View;\)V|s4\(Ljava/lang/Object;\)V).*?^\.end method",author_date,text)
+                text=re.sub(r"(?ms)^\.method public final (?:onViewCreated\(Landroid/view/View;\)V|A4\(Ljava/lang/Object;\)V).*?^\.end method",author_date,text)
             if "Lcom/ss/android/ugc/aweme/feed/assem/desc/VideoDescAssem;" in text.split("\n",1)[0]:
                 def selected_date(match):
                     method=match.group(0)
@@ -1218,7 +1219,7 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
                     changed,hits=re.subn(pattern,bind,method,count=1)
                     if hits:counts["visible publication date"]=counts.get("visible publication date",0)+hits
                     return changed
-                text=re.sub(r"(?ms)^\.method public final a2\(ILcom/ss/android/ugc/aweme/feed/model/Aweme;\)V.*?^\.end method",selected_date,text)
+                text=re.sub(r"(?ms)^\.method public final \w+\(ILcom/ss/android/ugc/aweme/feed/model/Aweme;\)V.*?^\.end method",selected_date,text)
             if text != before:
                 with open(path, "w", encoding="utf-8") as handle:
                     handle.write(text)
@@ -1229,7 +1230,7 @@ def rewrite_anchored(root: str) -> Dict[str, int]:
 #: TikTok's own "swipe down while holding to keep the speed". It is an
 #: experiment, on for some accounts; the mod answers for it, and says yes.
 #: The class every experiment is read through, and what it is in a dex.
-FLAG_READER = "LX/09tK;"
+FLAG_READER = "Lvq4/m;"
 #: What each of its methods hands back, and the mod's answer of that type.
 FLAG_ANSWERS = {
     "Z": ("forcedBoolean", "Ljava/lang/Boolean;", "booleanValue()Z", ""),
@@ -1429,7 +1430,7 @@ def rewrite_hdr_switch(root: str, dex: Optional[bytes] = None) -> Dict[str, int]
 # the string is asked for through the mod, which gives nothing back where
 # there is nothing.
 SAFELY = "Lmi/tiktokmi/Safely;"
-for anchor in ("LX/0TFu;", "LX/0TVv;"):
+for anchor in ("LX/0FIO;", "LX/0YoO;"):
     ANCHORED_SOURCES.append((anchor, "Landroid/content/Context;", "getString",
         "(I)Ljava/lang/String;", "(Landroid/content/Context;I)Ljava/lang/String;", SAFELY))
     CLASS_ANCHORED_SOURCES.add(anchor)
@@ -1634,11 +1635,11 @@ SETTINGS_LABEL = "native settings row"
 # The function that draws the "Display" row of TikTok's settings, and the one
 # that draws the rows of the first group. Both are obfuscated, so this is for
 # 47.2 and is looked for again in whatever comes after it.
-SETTINGS_ROWS = "LX/0MUp;"
-SETTINGS_GROUP = "LX/1Htf;"
-SETTINGS_ROW_METHOD = ".method public static final LIZ(LX/0MUl;ZZLX/0Lx7;I)V"
-SETTINGS_FIRST_ROW = ("    invoke-static/range {v9 .. v14}, LX/1HtZ;->LIZIZ(ZZLcom/ss/android/ugc/aweme/setting/ui/"
-                      "rvmpcompose/group/top/cell/ManagePostsVM;LX/0Lx7;II)V\n")
+SETTINGS_ROWS = "LX/0omY;"
+SETTINGS_GROUP = "LX/1Cd3;"
+SETTINGS_ROW_METHOD = ".method public static final LIZ(LX/0omU;ZZLX/00A0;I)V"
+SETTINGS_FIRST_ROW = ("    invoke-static/range {v9 .. v14}, LX/1Ccb;->LIZIZ(ZZLcom/ss/android/ugc/aweme/setting/ui/"
+                      "rvmpcompose/group/top/cell/ManagePostsVM;LX/00A0;II)V\n")
 
 
 def _class_file(root: str, descriptor: str) -> Optional[str]:
@@ -1665,7 +1666,7 @@ def rewrite_settings_row(root: str, dex: Optional[bytes] = None) -> Dict[str, in
         if path:
             with open(path, encoding="utf-8") as handle:
                 text = handle.read()
-            if ".method public static final margyt(LX/0MUl;ZZLX/0Lx7;I)V" in text:
+            if ".method public static final margyt(LX/0omU;ZZLX/00A0;I)V" in text:
                 counts[SETTINGS_LABEL] = counts.get(SETTINGS_LABEL, 0) + 1
             else:
                 start = text.find(SETTINGS_ROW_METHOD)
@@ -1673,16 +1674,16 @@ def rewrite_settings_row(root: str, dex: Optional[bytes] = None) -> Dict[str, in
                 if end >= 0:
                     body = text[start:end + len(".end method")]
                     copy = body.replace(SETTINGS_ROW_METHOD,
-                                        ".method public static final margyt(LX/0MUl;ZZLX/0Lx7;I)V", 1)
+                                        ".method public static final margyt(LX/0omU;ZZLX/00A0;I)V", 1)
                     copy, titled = re.subn(
                         r"    const v0, 0x[0-9a-f]+\n(?:[ \t]*\n|[ \t]*\.line \d+\n)*"
-                        r"    invoke-static \{v0, v6\}, LX/0L52;->LIZIZ\(ILX/0Lx7;\)Ljava/lang/String;",
+                        r"    invoke-static \{v0, v6\}, LX/01Eq;->LIZIZ\(ILX/00A0;\)Ljava/lang/String;",
                         "    invoke-static {}, %s->title()Ljava/lang/String;" % SETTINGS_CELL, copy)
-                    copy, pictured = re.subn(r"sget-object v0, LX/0LMt;->n:LX/0LPz;",
-                                             "sget-object v0, LX/0LMt;->o:LX/0LPz;", copy)
+                    copy, pictured = re.subn(r"sget-object v0, LX/0oYg;->w:LX/0BMm;",
+                                             "sget-object v0, LX/0oYg;->x:LX/0BMm;", copy)
                     copy, again = re.subn(
-                        r"    new-instance v0, Lkotlin/jvm/internal/AwS1S0121000_8;\n.*?"
-                        r"invoke-direct/range \{v6 \.\. v11\}, Lkotlin/jvm/internal/AwS1S0121000_8;-><init>\(LX/0MUl;ZZII\)V",
+                        r"    new-instance v0, Lkotlin/jvm/internal/AwS0S0121000_22_I1;\n.*?"
+                        r"invoke-direct/range \{v6 \.\. v11\}, Lkotlin/jvm/internal/AwS0S0121000_22_I1;-><init>\(LX/0omU;ZZII\)V",
                         "    invoke-static {v5, v4, v3, v2}, %s->again(Ljava/lang/Object;ZZI)Ljava/lang/Object;\n\n"
                         "    move-result-object v0\n\n"
                         "    check-cast v0, Lkotlin/jvm/functions/Function2;" % SETTINGS_CELL, copy, flags=re.S)
@@ -1717,18 +1718,18 @@ def carries_an_anchor(dex: bytes) -> bool:
             or b"onSurfaceTextureUpdated" in dex
             or FEED_ITEM_LIST.encode() in dex
             or b"Lcom/ss/android/ugc/aweme/comment/longpresspanel/ui/CommentLongPressFragment;" in dex
-            or b"LX/0wiL;" in dex or b"Lkotlin/jvm/internal/AwS704S0100000_26;" in dex
+            or b"LX/1IM4;" in dex or b"Lkotlin/jvm/internal/AwS548S0100000_36_I1;" in dex
             or b"Lcom/ss/android/ugc/aweme/offlinemode/viewmodel/OfflineModeManagerVM;" in dex
             or b"Lcom/ss/android/ugc/aweme/comment/commentlist/api/CommentApi;" in dex
             or b"Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentApiV2;" in dex
             or b"Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentApiV2SplitJson;" in dex
-            or b"LX/0oah;" in dex
-            or b"LX/0wjq;" in dex
+            or b"LX/0Gws;" in dex
+            or b"LX/093P;" in dex
             or b"Lcom/ss/android/ugc/aweme/comment/commentlist/api/CommentApi;" in dex
-            or b"LX/0oah;" in dex
+            or b"LX/0Gws;" in dex
             or b"Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentApiV2;" in dex
             or b"Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentApiV2SplitJson;" in dex
-            or b"LX/0wk3;" in dex or b"Lcom/ss/android/ugc/aweme/offlinemode/ui/OfflineModeContentComponent;" in dex
+            or b"LX/1IOO;" in dex or b"Lcom/ss/android/ugc/aweme/offlinemode/ui/OfflineModeContentComponent;" in dex
             or b"Lcom/ss/android/ugc/aweme/offlinemode/ui/bottom/OfflineModeDetailBottomComponent;" in dex
             or b"Lcom/ss/android/ugc/aweme/offlinemode/ui/sheet/OfflineModeSheetPageAssem;" in dex
             or b"audio_comment_publish" in dex or b"profile_bg_in_allow_list" in dex
@@ -1987,7 +1988,7 @@ def rewrite_accent(root: str) -> Dict[str, int]:
     counts: Dict[str, int] = {}
     prepared = accent_rules()
     markers = [_literal_of(pattern) for _label, pattern, _target in prepared]
-    feed_animation = "LX/1HkT;->setAnimation(Ljava/lang/String;)V"
+    feed_animation = "LX/01er;->setAnimation(Ljava/lang/String;)V"
     for dirpath, _dirs, files in os.walk(root):
         for name in files:
             if not name.endswith(".smali"):

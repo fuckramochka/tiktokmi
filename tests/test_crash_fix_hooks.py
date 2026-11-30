@@ -42,7 +42,7 @@ class CrashFixHookTests(unittest.TestCase):
             banner = os.path.join(room, "X", "0TFu.smali")
             other = os.path.join(room, "X", "Other.smali")
             call = "    invoke-virtual {v3, v2}, Landroid/content/Context;->getString(I)Ljava/lang/String;\n"
-            for path, name in ((banner, "LX/0TFu;"), (other, "LX/Other;")):
+            for path, name in ((banner, "LX/0FIO;"), (other, "LX/Other;")):
                 with open(path, "w", encoding="utf-8") as handle:
                     handle.write(".class public final %s\n.super Ljava/lang/Object;\n\n.method public a()V\n"
                                  "    .registers 5\n\n%s\n    return-void\n.end method\n" % (name, call))

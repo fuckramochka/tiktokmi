@@ -7,7 +7,7 @@ from tiktokmi.dexpatch import rewrite_anchored
 
 class OfflineNativeTest(unittest.TestCase):
     def test_download_count_is_not_reset_to_sixty(self):
-        source = """.class public final LX/0wjq;
+        source = """.class public final LX/093P;
 .super Ljava/lang/Object;
 .method public static LIZ()I
     .registers 4
@@ -24,10 +24,10 @@ class OfflineNativeTest(unittest.TestCase):
 
     def test_native_comments_keep_annotations_and_are_idempotent(self):
         owners = [
-            ("Lcom/ss/android/ugc/aweme/comment/commentlist/api/CommentApi;", "public static LIZIZ", "LX/0Vgo;", "p0", "nativeTask"),
-            ("LX/0oah;", "public static LIZIZ", "LX/19ZK;", "p0", "nativeObservable"),
-            ("Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentApiV2;", "public fetchCommentListV2", "LX/19ZK;", "p1", "nativeObservable"),
-            ("Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentApiV2SplitJson;", "public fetchCommentListV2", "LX/19ZK;", "p1", "nativeObservable"),
+            ("Lcom/ss/android/ugc/aweme/comment/commentlist/api/CommentApi;", "public static LIZIZ", "LX/01Ae;", "p0", "nativeTask"),
+            ("LX/0Gws;", "public static LIZIZ", "LX/03My;", "p0", "nativeObservable"),
+            ("Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentApiV2;", "public fetchCommentListV2", "LX/03My;", "p1", "nativeObservable"),
+            ("Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentApiV2SplitJson;", "public fetchCommentListV2", "LX/03My;", "p1", "nativeObservable"),
         ]
         for owner, method, result, param, target in owners:
             with self.subTest(owner=owner), tempfile.TemporaryDirectory() as folder:
@@ -54,11 +54,11 @@ class OfflineNativeTest(unittest.TestCase):
                 self.assertEqual(path.read_text(encoding="utf-8"),patched)
 
     def test_offline_counts_hook_survives_debug_lines(self):
-        source = """.class public final Lkotlin/jvm/internal/AwS704S0100000_26;
+        source = """.class public final Lkotlin/jvm/internal/AwS548S0100000_36_I1;
 .super Ljava/lang/Object;
-.method public static final invoke$3208(Lkotlin/jvm/internal/AwS704S0100000_26;)Ljava/lang/Object;
+.method public static final invoke$3208(Lkotlin/jvm/internal/AwS548S0100000_36_I1;)Ljava/lang/Object;
     .registers 2
-    invoke-static {}, LX/0wj1;->LJFF()Ljava/util/List;
+    invoke-static {}, LX/093X;->LJFF()Ljava/util/List;
     .line 16777217
     .line 16777218
     move-result-object v1
