@@ -230,14 +230,15 @@ CLASS_ANCHORED_SOURCES = {
     "Lcom/ss/android/ugc/aweme/commentv2/commentlist/powercell/BaseCommentCell;",
 }
 
-# TikTok 47.2.41's feed touch listener. The callback below is inserted only in
+# TikTok 47.9.3's feed touch listener. The callback below is inserted only in
 # this one method after the multi-touch early return; no global touch dispatch
-# is rewritten.
-SPEED_TOUCH_CLASS = "LY/ATListenerS452S0100000_16;"
-SPEED_EDGE_CLASS = "LX/16wu;"
+# is rewritten. The 47.2.41 names (ATListenerS452S0100000_16 and LX/16wu)
+# moved in 47.9.3, as they did in MargyT 2.4.1.
+SPEED_TOUCH_CLASS = "LY/ATListenerS419S0100000_34_I1;"
+SPEED_EDGE_CLASS = "LX/0APY;"
 SPEED_EDGE_METHOD = ".method public final onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z"
 SPEED_TOUCH_METHOD = (
-    ".method public static final onTouch$8(LY/ATListenerS452S0100000_16;"
+    ".method public static final onTouch$6(LY/ATListenerS419S0100000_34_I1;"
     "Landroid/view/View;Landroid/view/MotionEvent;)Z"
 )
 SPEED_TOUCH_TARGET = (
