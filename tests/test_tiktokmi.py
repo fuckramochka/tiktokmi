@@ -1048,11 +1048,11 @@ class FeedSpeedLockSourceTest(unittest.TestCase):
         self.assertTrue(dexpatch.carries_an_anchor(
             b"Lcom/ss/android/ugc/aweme/commentv2/commentlist/powercell/BaseCommentCell;"))
         self.assertTrue(dexpatch.carries_an_anchor(
-            b"LY/ATListenerS452S0100000_16;"))
+            b"LY/ATListenerS419S0100000_34_I1;"))
         self.assertFalse(dexpatch.carries_an_anchor(b"nothing of the sort"))
 
     def test_feed_speed_hook_is_inserted_only_at_the_single_pointer_touch_entry(self):
-        source = (".class public final LY/ATListenerS452S0100000_16;\n"
+        source = (".class public final LY/ATListenerS419S0100000_34_I1;\n"
                   + dexpatch.SPEED_TOUCH_METHOD + "\n"
                   "    .registers 13\n"
                   "    if-lt v0, v3, :cond_27\n"

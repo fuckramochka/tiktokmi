@@ -26,6 +26,18 @@ import struct
 import subprocess
 from typing import Dict, List, Optional, Tuple
 
+
+PORT_SCAN = os.environ.get("MARGYT_PORT_SCAN") == "1"
+
+
+def port_fail(message: str) -> None:
+    """Fail the build, or keep going while looking for every stale anchor."""
+    if not PORT_SCAN:
+        raise RuntimeError(message)
+    import sys
+    print("PORTMISS: " + message, file=sys.stderr, flush=True)
+
+
 TELEPHONY = "Landroid/telephony/TelephonyManager;"
 REGION = "Lmi/tiktokmi/Region;"
 ACCENT = "Lmi/tiktokmi/Accent;"

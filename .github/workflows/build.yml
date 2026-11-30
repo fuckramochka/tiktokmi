@@ -15,6 +15,10 @@ on:
         description: "Baked accent RRGGBB (empty keeps TikTok red)"
         required: false
         default: ""
+      port_scan:
+        description: "Report every stale hook instead of failing on the first"
+        required: false
+        default: "false"
       create_release:
         description: "Create GitHub Release after build (true/false)"
         required: false
@@ -67,9 +71,12 @@ jobs:
         run: pip install pillow
 
       - name: build
+        env:
+          PORT_SCAN: ${{ inputs.port_scan }}
         run: |
           ACCENT=""
           if [ -n "${{ inputs.accent }}" ]; then ACCENT="--accent ${{ inputs.accent }}"; fi
+          if [ "$PORT_SCAN" = "true" ]; then export MARGYT_PORT_SCAN=1; fi
           python3 -m tiktokmi official.apk $ACCENT
 
       - name: upload the mod artifact

@@ -928,8 +928,9 @@ class Build:
         if feature_hits["native right-area slots"]<4 and "native right-area slots" not in missing:
             missing.append("native right-area slots (need all four)")
         if missing:
-            raise RuntimeError("Required feature hooks did not match: "+", ".join(missing)
+            dexpatch.port_fail("Required feature hooks did not match: "+", ".join(missing)
                                +". This APK is unsupported; no silent feature omissions.")
+            missing_reported = True
         self.detail("Feature hooks: "+", ".join("%s x%d"%item for item in feature_hits.items()))
         if not like_hooks:
             raise RuntimeError(
