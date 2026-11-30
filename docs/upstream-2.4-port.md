@@ -8,6 +8,7 @@
 - [x] Хвиля 1: **чисті посилання** (2.3.0) — `ShareLinks.java`, перемикач у розділі «Ссылки», хук `setPrimaryClip` у `tiktokmi/dexpatch.py`, тест `tests/test_clean_links_runtime.py`.
 - [x] Хвиля 0: база TikTok оновлена до **47.9.3**; APK завантажено workflow `official-apk.yml` і опубліковано в пре-релізі `official-47.9.3`; `build.yml` вказує на нього; `VERSION`/`version.json` → 2.3.0.
 - [x] Усі dex-якорі переведено на 47.9.3 згідно з MargyT 2.4.1 (коміти `50e4476`, `2d724f1`, `1efbb32`); додано `MARGYT_PORT_SCAN` та однойменний вхід у `build.yml`, щоб один запуск показував усі PORTMISS одразу.
+- [x] Реліз **2.3.0** опубліковано: `tiktokmi.apk` (534 012 133 байт), збірка на TikTok 47.9.3, білд `46378102123` успішний. Усі обов'язкові хуки знайдено (log `Feature hooks:`).
 - [ ] Решта хвилі 1 — див. нижче.
 
 ## 0. Де ми зараз
