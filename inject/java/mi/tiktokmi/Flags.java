@@ -407,7 +407,7 @@ public final class Flags {
     // are looked for rather than relied on, and a list that cannot be found
     // is an empty list.
     private static final String REGISTRY = "X.06y1";
-    private static final String READER = "X.09tK";
+    private static final String READER = "vq4.m";
     private static final int EVERYWHERE = 0x7c00;
 
     private static List<Known> catalogue;

@@ -1294,8 +1294,8 @@ def rewrite_flag_reader(root: str, dex: Optional[bytes] = None) -> Dict[str, int
     for directory, _, files in os.walk(root):
         for name in files:
             # baksmali on Windows tells apart names that differ only by case
-            # with a number, so the file may be 09tK.1.smali
-            if not re.fullmatch(r"09tK(?:\.\d+)?\.smali", name):
+            # with a number, so the file may be m.1.smali
+            if not re.fullmatch(re.escape(FLAG_READER[1:-1].rsplit("/", 1)[-1]) + r"(?:\.\d+)?\.smali", name):
                 continue
             path = os.path.join(directory, name)
             with open(path, encoding="utf-8") as handle:

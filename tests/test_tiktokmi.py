@@ -875,7 +875,7 @@ class FeedSpeedLockSourceTest(unittest.TestCase):
                   ".method public final LJIJJ(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;\n"
                   "    .registers 4\n\n    return-object p2\n.end method\n")
         with tempfile.TemporaryDirectory() as room:
-            path = os.path.join(room, "09tK.smali")
+            path = os.path.join(room, "m.smali")
             with open(path, "w", encoding="utf-8") as handle:
                 handle.write(reader)
             with open(os.path.join(room, "Other.smali"), "w", encoding="utf-8") as handle:
