@@ -72,31 +72,31 @@ public static final String KEY = "save_stickers";
 
     // ------------------------------------------------ where the taps land
 
-    // The names are 47.2.41's and live in `tiktokmi/dexpatch.py` beside the
+    // The names are 47.9.3's and live in `tiktokmi/dexpatch.py` beside the
     // shapes they are matched by. A release that renames them matches nothing,
     // and the taps go where they always went.
 
-    public static void RQ1(Object ability, Object view, Object a, Object b,
+    public static void jU1(Object ability, Object view, Object a, Object b,
                            StickerTemplate sticker) {
         seen(sticker);
-        onwards(ability, "RQ1", view, a, b, sticker);
+        onwards(ability, "jU1", view, a, b, sticker);
     }
 
-    public static void rP(Object ability, Object view, Object a, Object b,
+    public static void xQ(Object ability, Object view, Object a, Object b,
                           StickerTemplate sticker) {
         seen(sticker);
-        onwards(ability, "rP", view, a, b, sticker);
+        onwards(ability, "xQ", view, a, b, sticker);
     }
 
-    public static void DD2(Object ability, Object picture, Object manager, Object a,
+    public static void pI2(Object ability, Object picture, Object manager, Object a,
                            StickerTemplate sticker) {
         seen(sticker);
-        onwards(ability, "DD2", picture, manager, a, sticker);
+        onwards(ability, "pI2", picture, manager, a, sticker);
     }
 
-    public static void vQ1(Object ability, Object corner, StickerTemplate sticker) {
+    public static void OT1(Object ability, Object corner, StickerTemplate sticker) {
         seen(sticker);
-        onwards(ability, "vQ1", corner, sticker);
+        onwards(ability, "OT1", corner, sticker);
     }
 
     /**
